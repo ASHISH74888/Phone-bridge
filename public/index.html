@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#0a7cff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>P2P Bridge</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/js/app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1>P2P Bridge</h1>
+      <span id="status" class="pill">Loading…</span>
+    </header>
+
+    <main>
+      <!-- No link yet -->
+      <section id="home" class="card home" hidden>
+        <h2>Send photos and videos straight to another device</h2>
+        <p class="note">
+          PC, iPhone or Android, on any network. Files go directly from one device to the other.
+          Nothing is uploaded or stored on a server.
+        </p>
+        <button id="startBtn" class="primary bigbtn">Create a link</button>
+        <p class="note">Got a link from someone? Just open it, and you're connected.</p>
+      </section>
+
+      <!-- Bad / full link -->
+      <section id="problem" class="card" hidden>
+        <p class="error" id="problemText"></p>
+        <div class="actions">
+          <button id="retryBtn">Try again</button>
+          <button id="freshBtn" class="primary">Create a new link</button>
+        </div>
+      </section>
+
+      <div id="session" class="session" hidden>
+        <aside class="side">
+          <section class="card conn">
+            <div class="connline">
+              <span id="connDot" class="dot"></span>
+              <b id="connText">Connecting…</b>
+            </div>
+            <p id="connHint" class="note"></p>
+            <dl id="connInfo" class="info" hidden>
+              <dt>Route</dt>
+              <dd id="route"></dd>
+              <dt>Check code</dt>
+              <dd><b id="code"></b></dd>
+            </dl>
+            <p id="codeHint" class="note" hidden>Both screens should show the same check code.</p>
+            <button id="toggleInvite" class="link" hidden>Show invite link</button>
+          </section>
+
+          <section id="invite" class="card invite">
+            <h2>Invite the other device</h2>
+            <img id="qr" class="qr" alt="QR code of the invite link" />
+            <div class="urlrow"><code id="link"></code></div>
+            <div class="actions">
+              <button id="copyBtn">Copy link</button>
+              <button id="shareBtn" hidden>Share link</button>
+            </div>
+            <p class="note">
+              Scan the QR code, or send the link by WhatsApp, SMS or email. Both devices must have this page open
+              while files are sending. The link keeps working, so you can save it and reuse it later.
+            </p>
+          </section>
+        </aside>
+
+        <div class="content">
+          <section class="card">
+            <h2>Send</h2>
+            <label class="drop" id="drop">
+              <input type="file" id="pickMedia" multiple accept="image/*,video/*" />
+              <strong>Choose photos &amp; videos</strong>
+              <span>or drop files here</span>
+            </label>
+            <div class="subactions">
+              <button id="pickAny" class="link">Send other files</button>
+              <input type="file" id="pickAnyInput" multiple hidden />
+              <button id="clearOut" class="link" hidden>Clear finished</button>
+            </div>
+            <p id="queueHint" class="note" hidden>Files will start sending as soon as the other device connects.</p>
+            <ul class="files" id="outList"></ul>
+          </section>
+
+          <section class="card">
+            <div class="listhead">
+              <h2>Received</h2>
+              <button id="saveAll" class="small primary" hidden>Save all</button>
+            </div>
+            <p class="empty" id="inEmpty">Nothing yet. Files the other device sends appear here.</p>
+            <ul class="files" id="inList"></ul>
+            <p id="saveHint" class="note" hidden></p>
+          </section>
+
+          <p class="footer">
+            <button id="leaveBtn" class="link">Leave and create a new link</button>
+          </p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

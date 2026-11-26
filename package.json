@@ -1,0 +1,33 @@
+{
+  "name": "p2p-bridge",
+  "version": "1.0.0",
+  "description": "Send photos and videos directly between any two devices (PC, iPhone, Android) over WebRTC. Nothing is stored on a server.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "lan": "tsx src/server.ts --lan",
+    "dev": "tsx watch src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^5.5.0",
+    "tsx": "^4.23.15",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
+    "@types/ws": "^8.5.12",
+    "playwright-core": "^1.65.1",
+    "typescript": "^7.0.2"
+  }
+}
